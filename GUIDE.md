@@ -1,14 +1,14 @@
-# Tracefold 2.1
+# Tracer
 
 **Read-only wallet intelligence for a single analyst**
 
-Tracefold accepts one public mainnet address. It collects public ledger records, compares available sources, checks published address lists and highlights activity for review. You can follow counterparties, keep case notes and export the records you loaded. The software cannot sign or broadcast a transaction.
+Tracer accepts one public mainnet address. It collects public ledger records, compares available sources, checks published address lists and highlights activity for review. You can follow counterparties, keep case notes and export the records you loaded. The software cannot sign or broadcast a transaction.
 
 ## Get started
 
 1. Use [Node.js](https://nodejs.org/) 22.14 or later. There are no package dependencies to install.
-2. Extract the full archive. On Windows, double-click **Start Tracefold.cmd**. On another platform, run `node server.cjs` from the Tracefold directory.
-3. Open [the local dashboard](http://127.0.0.1:4587/). Leave its terminal open. If the port is already in use by Tracefold, open the existing dashboard. Press Ctrl+C in its terminal to stop the server.
+2. Extract the full archive. On Windows, double-click **Start Tracer.cmd**. On another platform, run `node server.cjs` from the Tracer directory.
+3. Open [the local dashboard](http://127.0.0.1:4587/). Leave its terminal open. If the port is already in use by Tracer, open the existing dashboard. Press Ctrl+C in its terminal to stop the server.
 4. Before searching, review **Settings**. The default configuration saves recent searches and full investigation checkpoints in this browser, retrieves all available history and scans other EVM networks when you search an Ethereum-format address. Disable options as needed. External providers can see your query, IP address and time. For confidential matters, follow your organization's disclosure policy.
 5. Paste **only a public address** into the search field and click **Investigate**. Never enter a private key, recovery phrase or access token. The first lookup can take longer while the server retrieves screening lists. Internet access and the local server are required.
 6. Check **Sources** for partial results, discrepancies and publication dates. **New search** clears the current view. Use **Settings → Clear history** to remove saved searches. Erase saved results separately under **Investigations**.
@@ -34,14 +34,14 @@ The directory contains **219 mainnet configurations**. Some ledgers support both
 
 212 configurations include some token or asset support. This count includes manual contract reads. No provider enumerates every possible token.
 
-- **[73 EVM networks](EVM.md)** share the 20-byte `0x` format. Tracefold checks EIP-55 when the address uses mixed case. Auto-detect starts with Ethereum. The optional background sweep queries all other configured EVM networks for balances, account details and selected tokens. It also retrieves indexed holdings from LI.FI when enabled. This sends the same address to multiple providers. Open **Assets** and select a network for its history. **Check contract** reads an ERC-20 balance, an ERC-721 token owner or an ERC-1155 balance for a specified token ID.
+- **[73 EVM networks](EVM.md)** share the 20-byte `0x` format. Tracer checks EIP-55 when the address uses mixed case. Auto-detect starts with Ethereum. The optional background sweep queries all other configured EVM networks for balances, account details and selected tokens. It also retrieves indexed holdings from LI.FI when enabled. This sends the same address to multiple providers. Open **Assets** and select a network for its history. **Check contract** reads an ERC-20 balance, an ERC-721 token owner or an ERC-1155 balance for a specified token ID.
 - **[127 Cosmos SDK networks](COSMOS.md)** use chain-specific prefixes and checksum checks. Choose a network if more than one matches. Bank assets can include IBC vouchers. A RAW entry shows smallest units when precision is unknown.
 - **[11 additional mainnets](ALT.md)** cover XRP Ledger, Stellar, Cardano, TON, Algorand, Tezos, Hedera, Bitcoin Cash, Litecoin, Dogecoin and Dash. XRP accepts classic r-addresses. Compare both validated ledger heights under **Sources**. **Assets** separates negative trust line balances. The XRP balance includes reserves.
 - **[Eight further networks](SOURCES.md)** cover Bitcoin, Solana, TRON, NEAR, Aptos, Sui, Polkadot and Kusama. NEAR accepts named .near accounts. Select Aptos or Sui explicitly when prompted for a 32-byte public address. A private key can look identical. Polkadot and Kusama read Asset Hub using the respective mainnet SS58 formats.
 
 ## Retrieve all available history
 
-The first response opens the dashboard. Tracefold then follows every available continuation for the selected network automatically, including token transfer streams where supported. It has no fixed record or page ceiling. The 15-row transaction table controls presentation only. **Coverage** shows the retrieval status, time range, duplicates, known gaps and latest 50 page summaries. Every page summary is included in the investigation JSON.
+The first response opens the dashboard. Tracer then follows every available continuation for the selected network automatically, including token transfer streams where supported. It has no fixed record or page ceiling. The 15-row transaction table controls presentation only. **Coverage** shows the retrieval status, time range, duplicates, known gaps and latest 50 page summaries. Every page summary is included in the investigation JSON.
 
 - **Retrieving history** means older pages are still being requested. Keep this tab and the local server open. Watchlist polling is separate and checks the newest page only. EVM background scans collect balances. Select a network to retrieve its transaction history.
 - **Pause** stops the current job. **Retrieve all** continues from the last accepted marker. **Load one page** allows single steps while paused. A new address search stops the previous retrieval.

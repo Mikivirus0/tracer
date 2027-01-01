@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="public/mark.svg" width="72" alt="Tracefold logo">
+<img src="public/mark.svg" width="72" alt="Tracer logo">
 
-# Tracefold
+# Tracer
 
 **Investigate a public wallet address, trace payments and check the evidence behind every result.**
 
-[Download v2.1.0](https://github.com/Mikivirus0/tracefold/releases/tag/v2.1.0) · [Quick start](#quick-start) · [Analyst guide](GUIDE.md) · [Data sources](SOURCES.md) · [Screenshots](#screenshots)
+[Download Tracer](https://github.com/Mikivirus0/tracer/releases/latest) · [Quick start](#quick-start) · [Analyst guide](GUIDE.md) · [Data sources](SOURCES.md) · [Screenshots](#screenshots)
 
 </div>
 
-Tracefold runs on your workstation. Enter one public address to explore transfers, token balances, counterparties and screening results in a single dashboard. Start reading the first page while older records load. Pause, close the browser and resume from a saved checkpoint.
+Tracer runs on your workstation. Enter one public address to explore transfers, token balances, counterparties and screening results in a single dashboard. Start reading the first page while older records load. Pause, close the browser and resume from a saved checkpoint.
 
 **219 mainnet configurations** · **34 listed services and datasets** · **No runtime package installation** · **Read-only**
 
-[![Tracefold wallet overview showing Ethereum inflows, source warnings, a pause point and a counterparty graph](docs/images/overview.png)](docs/images/overview.png)
+[![Tracer wallet overview showing Ethereum inflows, source warnings, a pause point and a counterparty graph](docs/images/overview.png)](docs/images/overview.png)
 
 *Live example using the public [EthDev contract on Ethereum](https://etherscan.io/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe). The example stops after seven pages. Counts and balances change over time. Inclusion illustrates the interface and implies no adverse finding or affiliation.*
 
@@ -22,13 +22,13 @@ Tracefold runs on your workstation. Enter one public address to explore transfer
 
 You need [Node.js](https://nodejs.org/) **22.14 or later**, a modern browser and internet access for live lookups. No wallet connection or API key is required for default searches.
 
-**Windows** — Download [Tracefold-v2.1.0.zip](https://github.com/Mikivirus0/tracefold/releases/download/v2.1.0/Tracefold-v2.1.0.zip), extract the entire folder, then double-click **Start Tracefold.cmd**. Keep the console open.
+**Windows** — Download [Tracer.zip](https://github.com/Mikivirus0/tracer/releases/latest/download/Tracer.zip), extract the entire folder, then double-click **Start Tracer.cmd**. Keep the console open.
 
 **Git on Windows, macOS or Linux**
 
 ```sh
-git clone https://github.com/Mikivirus0/tracefold.git
-cd tracefold
+git clone https://github.com/Mikivirus0/tracer.git
+cd tracer
 node --version
 node server.cjs
 ```
@@ -64,7 +64,7 @@ A path shows a sequence of transfers. It cannot establish that the same funds mo
 
 ## Network coverage
 
-Tracefold includes [73 EVM configurations](EVM.md), [127 Cosmos SDK configurations](COSMOS.md) and [19 others](SOURCES.md#other-ledger-and-balance-providers), including Bitcoin, Solana, TRON and [XRP Ledger](ALT.md). Some ledgers expose both native and EVM interfaces. Avoid double counting their assets.
+Tracer includes [73 EVM configurations](EVM.md), [127 Cosmos SDK configurations](COSMOS.md) and [19 others](SOURCES.md#other-ledger-and-balance-providers), including Bitcoin, Solana, TRON and [XRP Ledger](ALT.md). Some ledgers expose both native and EVM interfaces. Avoid double counting their assets.
 
 | History access | Configurations |
 | --- | ---: |
@@ -106,7 +106,7 @@ Copy `settings.example` to `.env` beside `server.cjs`, uncomment the settings yo
 | `LIFI_ENABLED` · `ROUTESCAN_ENABLED` | Set either to `false` to disable that EVM integration. |
 | `CRYPTOLABEL_ENABLED` · `GOPLUS_ENABLED` | Set either to `false` to disable the respective external check. |
 | `BTC_ESPLORA_URL` · `SOLANA_RPC_URL` | Supply a trusted compatible endpoint for the corresponding network. |
-| `TRACEFOLD_PORT` | Pick another local port from 1024 through 65535. Browser storage is tied to the origin, including the port. |
+| `TRACER_PORT` | Pick another local port from 1024 through 65535. Browser storage is tied to the origin, including the port. |
 
 ## Test and troubleshoot
 
@@ -119,7 +119,7 @@ node scripts/benchmark.cjs
 - **A check is partial.** Open **Sources** and **Coverage**. Wait for a provider's rate limit to reset before retrying. An unavailable balance is different from zero.
 - **An investigation is missing.** Return to the same browser profile, host and port. Checkpoints and recent searches have separate settings. Clearing browser data can remove both.
 
-Read the [analyst guide](GUIDE.md), [source directory](SOURCES.md), [privacy and security guidance](SECURITY.md) and [contribution guide](CONTRIBUTING.md). Tracefold is designed for a single trusted workstation. Institutional use requires appropriate access controls, evidence retention, security review and provider agreements.
+Read the [analyst guide](GUIDE.md), [source directory](SOURCES.md), [privacy and security guidance](SECURITY.md) and [contribution guide](CONTRIBUTING.md). Tracer is designed for a single trusted workstation. Institutional use requires appropriate access controls, evidence retention, security review and provider agreements.
 
 ## Rights and attribution
 

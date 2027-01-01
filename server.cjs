@@ -7,7 +7,7 @@ const {lookups,EVM,SYMBOL}=require('./lib/intelligence.cjs');
 const {screen,warm}=require('./lib/screen.cjs');
 const {networks,providers,identify}=require('./lib/registry.cjs');
 const portfolio=require('./lib/portfolio.cjs');
-const port=Number(process.env.TRACEFOLD_PORT||4587);
+const port=Number(process.env.TRACER_PORT||4587);
 const files={'index.html':'text/html; charset=utf-8','app.css':'text/css','app.js':'text/javascript','icons.js':'text/javascript','inter.woff2':'font/woff2','mark.svg':'image/svg+xml'};
 for(const file of ['history','intel','desk','compare','agency'])files[file+'.js']='text/javascript';
 const failure=(id,name)=>({sources:[{id,name,status:'error',detail:'This check could not be completed.'}]});
@@ -72,7 +72,7 @@ function server(){
       routescan:! /^(false|off|0)$/i.test(process.env.ROUTESCAN_ENABLED||'')}));return;
   }
   if(req.method!=='POST'||!['api/investigate','api/network-scan','api/asset'].includes(name))return fail(404,'Not found.');
-  if(req.headers['content-type']!=='application/json'||req.headers['x-tracefold']!=='1')return fail(415,'Use the dashboard.');
+  if(req.headers['content-type']!=='application/json'||req.headers['x-tracer']!=='1')return fail(415,'Use the dashboard.');
   if(active>=4)return fail(429,'Too many concurrent searches. Try again shortly.');
   let input;
   try{
@@ -101,11 +101,11 @@ function server(){
 }
 if(require.main===module){
  const app=server();
- app.on('error',e=>{console.error(e.code==='EADDRINUSE'?'Port in use. If Tracefold is already running, open http://127.0.0.1:'+port:'Unable to start the local server.');process.exitCode=1});
+ app.on('error',e=>{console.error(e.code==='EADDRINUSE'?'Port in use. If Tracer is already running, open http://127.0.0.1:'+port:'Unable to start the local server.');process.exitCode=1});
  if(!Number.isInteger(port)||port<1024||port>65535) throw Error('Use a port between 1024 and 65535.');
  app.listen(port,'127.0.0.1',()=>{
    const url='http://127.0.0.1:'+port;
-   console.log('Tracefold  |  '+url+'\nKeep this window open. Press Ctrl+C to stop.');
+   console.log('Tracer  |  '+url+'\nKeep this window open. Press Ctrl+C to stop.');
    if(process.platform==='win32'&&process.argv.includes('--open')){
      require('node:child_process').execFile('explorer.exe',[url],{windowsHide:true},()=>{});
    }

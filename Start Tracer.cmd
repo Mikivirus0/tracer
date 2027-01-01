@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Tracefold - Local wallet intelligence
+title Tracer - Local wallet intelligence
 where node.exe >nul 2>&1
 if errorlevel 1 (
   echo Please install Node.js 22.14 or newer from https://nodejs.org/ then reopen this file.

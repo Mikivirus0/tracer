@@ -1,6 +1,6 @@
-# Tracefold data sources and release review
+# Tracer data sources and release review
 
-Tracefold v2 has **219 network configurations** across [73 EVM networks](EVM.md), [127 Cosmos SDK networks](COSMOS.md) and 19 others. The latter include [11 additional mainnets](ALT.md) and eight networks covered below. Some ledgers expose multiple interfaces. Avoid counting the same holdings twice. Coverage and availability vary by network.
+Tracer has **219 network configurations** across [73 EVM networks](EVM.md), [127 Cosmos SDK networks](COSMOS.md) and 19 others. The latter include [11 additional mainnets](ALT.md) and eight networks covered below. Some ledgers expose multiple interfaces. Avoid counting the same holdings twice. Coverage and availability vary by network.
 
 ## Internal pilot
 
@@ -10,16 +10,16 @@ Check each source’s status, retrieval time and coverage before drawing conclus
 
 ### Locally matched datasets
 
-Tracefold downloads these datasets in full and checks the address and eligible peers from loaded transactions locally. These publishers receive no wallet queries.
+Tracer downloads these datasets in full and checks the address and eligible peers from loaded transactions locally. These publishers receive no wallet queries.
 
-| Source | Tracefold coverage | Interpretation |
+| Source | Tracer coverage | Interpretation |
 |---|---|---|
 | [US Treasury OFAC](https://ofac.treasury.gov/sanctions-list-service) | Digital currency identifiers in the SDN XML file, with party, program and record links. | Other OFAC lists and ownership relationships fall outside this check. |
 | [UK Sanctions List](https://www.gov.uk/government/publications/the-uk-sanctions-list) | Address mentions in selected crypto-related text in the Other Information field. | Review the text in context. Wording or formatting can prevent detection. |
 | [Ransomwhere v1.1.0](https://doi.org/10.5281/zenodo.13999026) | 11,178 Bitcoin addresses and available ransomware family labels from 27 October 2024. | Historical crowdsourced reports. The archive stays fixed at that version. |
 | [FBI IC3 Bybit advisory](https://www.ic3.gov/psa/2025/psa250226) | 51 Ethereum addresses in the February 2025 advisory I-022625-PSA. | A historical mention does not establish current control. A change in the page structure or count causes the check to fail until reviewed. |
 
-Tracefold rechecks the two sanctions feeds on demand after six hours. If a refresh fails, it flags cached data as stale and stops using it after 24 hours from retrieval. Publication dates can be older. Check the official lists directly for time-sensitive decisions.
+Tracer rechecks the two sanctions feeds on demand after six hours. If a refresh fails, it flags cached data as stale and stops using it after 24 hours from retrieval. Publication dates can be older. Check the official lists directly for time-sensitive decisions.
 
 ### EVM and Cosmos coverage
 
@@ -28,10 +28,10 @@ Tracefold rechecks the two sanctions feeds on demand after six hours. If a refre
 | [PublicNode](https://publicnode.com/endpoints) and [other EVM operators](EVM.md) | Native balance, account code, nonce and selected ERC-20 balances. | Shared RPC limits vary. A nonce cannot establish total activity. Select one network for available history. |
 | [Routescan](https://docs.routescan.io/api/addresses) | Balance, transactions, ERC-20 events and holdings on 10 networks. | Up to 50 rows per stream per page. Counts can be approximate. [Keyless quota](https://routescan.io/docs/plans-and-limits/api-keys-and-pricing) of two calls per second and 10,000 per day. |
 | [Ankr Advanced API](https://www.ankr.com/docs/advanced-api/overview/) | Optional transaction, ERC-20 transfer and holding pages on 13 additional networks. | Requires a Freemium key. Both indexers omit internal calls. The remaining 50 configurations have no built-in history index. |
-| [LI.FI](https://docs.li.fi/sdk/token-management) | Free, keyless `/v1/wallets/{address}/balances` supplies indexed token holdings. Tracefold selects entries marked verified from `/v1/tokens?limit=100` for direct contract reads. | Partial coverage. A 1,000-record wallet response cap was observed in testing. Filters and [rate limits](https://docs.li.fi/api-reference/rate-limits) apply. Verify contracts independently. |
+| [LI.FI](https://docs.li.fi/sdk/token-management) | Free, keyless `/v1/wallets/{address}/balances` supplies indexed token holdings. Tracer selects entries marked verified from `/v1/tokens?limit=100` for direct contract reads. | Partial coverage. A 1,000-record wallet response cap was observed in testing. Filters and [rate limits](https://docs.li.fi/api-reference/rate-limits) apply. Verify contracts independently. |
 | [ECO Stake Cosmos Directory](https://github.com/eco-stake/cosmos-directory#api-documentation) and community nodes | Bank balances including IBC vouchers on the selected chain. Sender and transfer-recipient searches where indexed. | Up to 300 balance entries. Pruning and event indexing can leave gaps. See [coverage and registry attribution](COSMOS.md). |
 
-Custom token checks are read-only. On the selected EVM network, Tracefold can request an ERC-20 balance, the ERC-721 owner of a given token ID or an ERC-1155 balance for a given token ID. These checks require no signature and cannot enumerate every asset.
+Custom token checks are read-only. On the selected EVM network, Tracer can request an ERC-20 balance, the ERC-721 owner of a given token ID or an ERC-1155 balance for a given token ID. These checks require no signature and cannot enumerate every asset.
 
 ### Other ledger and balance providers
 

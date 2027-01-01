@@ -1,12 +1,21 @@
 'use strict';
 const SavedRuns=(()=>{
  let db;
+ async function databaseName(){
+  // Use an existing archive in place when upgrading an older workspace.
+  const current='tracer.runs',legacy='tracefold.runs';
+  if(typeof indexedDB.databases==='function'){
+   const names=(await indexedDB.databases()).map(d=>d.name);
+   return names.includes(legacy)&&!names.includes(current)?legacy:current;
+  }
+  return settingsKey==='tracer.v1'?current:legacy;
+ }
  function open(){
-  return db??=new Promise((resolve,reject)=>{
-   const req=indexedDB.open('tracefold.runs',1);
+  return db??=databaseName().then(name=>new Promise((resolve,reject)=>{
+   const req=indexedDB.open(name,1);
    req.onupgradeneeded=()=>{req.result.createObjectStore('runs');req.result.createObjectStore('pages')};
    req.onerror=()=>reject(req.error);req.onsuccess=()=>resolve(req.result);
-  });
+  }));
  }
  async function action(mode,run){
   const db=await open();

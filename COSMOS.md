@@ -1,8 +1,8 @@
-# Cosmos SDK networks in Tracefold
+# Cosmos SDK networks in Tracer
 
 ## What an address search does
 
-Tracefold validates the account prefix, Bech32 checksum, letter case and canonical padding locally. It accepts 20-byte and 32-byte payloads under the selected network’s account prefix. These checks establish a syntactically plausible address. A chain may impose additional length and account rules.
+Tracer validates the account prefix, Bech32 checksum, letter case and canonical padding locally. It accepts 20-byte and 32-byte payloads under the selected network’s account prefix. These checks establish a syntactically plausible address. A chain may impose additional length and account rules.
 
 The adapter uses the submitted address only on the selected chain. It normalizes all-uppercase Bech32 to lowercase and rejects mixed case. It never rewrites a prefix, derives another account, or converts a hexadecimal address into Bech32. An address beginning with `terra1` can refer to Terra Classic or Terra. Select the intended network. The `cosmos1` prefix maps to Cosmos Hub within this catalogue. Other networks outside this catalogue can reuse prefixes.
 
@@ -20,7 +20,7 @@ Before submitting an address, the adapter verifies the advertised node network a
 
 The [ECO Stake Cosmos Directory REST proxy](https://github.com/eco-stake/cosmos-directory#api-documentation) and its community node operators are public third parties. The selected network, address, indexed events, request time and originating IP may be visible to them. Operators can change and have different logging, availability, request limits and terms. Follow the network’s source link for the current node list. Public access needs no API key. Commercial users should verify the operators’ terms, permitted throughput and data handling before deploying. The number of supported chains does not represent the number of independent sources.
 
-The [Cosmos Chain Registry contributors](https://github.com/cosmos/chain-registry/tree/9c935acb99dcd7deb4196182e0bb299618fe1f63) publish the [registry licence](https://github.com/cosmos/chain-registry/blob/master/LICENSE) under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Tracefold selected and reformatted chain names, chain IDs, Bech32 prefixes, explorer links, asset denominations, symbols and decimal metadata from the [Cosmos Directory registry API](https://chains.cosmos.directory/). It added local IDs, validation and observed endpoint coverage. Retain this notice with redistributed registry data. The metadata licence does not grant a service-level commitment or confer endorsement.
+The [Cosmos Chain Registry contributors](https://github.com/cosmos/chain-registry/tree/9c935acb99dcd7deb4196182e0bb299618fe1f63) publish the [registry licence](https://github.com/cosmos/chain-registry/blob/master/LICENSE) under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Tracer selected and reformatted chain names, chain IDs, Bech32 prefixes, explorer links, asset denominations, symbols and decimal metadata from the [Cosmos Directory registry API](https://chains.cosmos.directory/). It added local IDs, validation and observed endpoint coverage. Retain this notice with redistributed registry data. The metadata licence does not grant a service-level commitment or confer endorsement.
 
 The implementation uses the public [Cosmos SDK query API](https://docs.cosmos.network/sdk/next/api-reference/index), [bank module](https://docs.cosmos.network/sdk/latest/modules/bank/README), [transaction service specification](https://github.com/cosmos/cosmos-sdk/blob/main/proto/cosmos/tx/v1beta1/service.proto) and [Bech32 specification](https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki). Evidence links open Mintscan, Ping.pub or the exact public REST resource when no supported explorer was listed.
 
@@ -28,7 +28,7 @@ The implementation uses the public [Cosmos SDK query API](https://docs.cosmos.ne
 
 The table below records a one-time mainnet API check on 1 January 2027 using deterministic governance module addresses. Each included chain returned the expected chain ID and a bank response. Indexed means the event search returned a valid transaction page, including possibly an empty one. Available history varies by address and provider. Balance only means the transaction index could not be verified. The runtime source panel shows actual results for each search.
 
-A follow-up run of the full adapter confirmed bank responses on 69 networks before an HTTP 429 rate limit stopped the run. Some event streams were unavailable during that pass. Tracefold backs off for at least one minute after a gateway rate limit.
+A follow-up run of the full adapter confirmed bank responses on 69 networks before an HTTP 429 rate limit stopped the run. Some event streams were unavailable during that pass. Tracer backs off for at least one minute after a gateway rate limit.
 
 | Mainnet | Account prefix | Chain ID | Display symbol | Event search |
 | --- | --- | --- | --- | --- |

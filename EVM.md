@@ -1,4 +1,4 @@
-# Tracefold EVM coverage
+# Tracer EVM coverage
 
 The catalogue contains **73 mainnet RPC endpoints**. Each was checked with a public example address for chain ID, block height, native balance, account code and nonce. These checks establish endpoint compatibility at the time of testing. Providers can fall behind, change their limits or stop serving a network.
 
@@ -6,7 +6,7 @@ The catalogue contains **73 mainnet RPC endpoints**. Each was checked with a pub
 
 The same 20-byte address can appear on many networks. Contract code and control can differ between chains. Review the network name, numeric chain ID, asset contract and transaction hash together. Where both EVM and native interfaces exist, they may expose the same underlying assets. Avoid counting them twice.
 
-Tracefold checks the [RPC chain ID](https://ethereum.org/developers/docs/apis/json-rpc/) in every batch before accepting results. A mismatched ID leaves the affected reads unavailable. The provider receives the query before this check completes. A valid ID does not independently verify the provider’s chain data. The displayed block height is a reference. Calls using the latest state can span several blocks.
+Tracer checks the [RPC chain ID](https://ethereum.org/developers/docs/apis/json-rpc/) in every batch before accepting results. A mismatched ID leaves the affected reads unavailable. The provider receives the query before this check completes. A valid ID does not independently verify the provider’s chain data. The displayed block height is a reference. Calls using the latest state can span several blocks.
 
 - **Native balance** uses the network’s RPC asset and 18 decimal places. A zero balance says nothing about historical activity, tokens, staking positions or related non-EVM accounts.
 - **Account code and nonce** show current state. A nonce can change for reasons other than sending payments. The adapter recognizes [delegated account code](https://eips.ethereum.org/EIPS/eip-7702) and records the delegation target separately.

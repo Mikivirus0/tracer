@@ -299,7 +299,7 @@ input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
  :root{--pad:14px;--gap:12px;--radius:11px}
  #bar{height:auto;min-height:67px;padding:11px;gap:6px;flex-wrap:wrap}
  #search{gap:6px;order:2;flex-basis:100%;width:100%;max-width:100%}
- #mobileMenu{margin-right:auto}#mobileMenu:after{content:"Tracefold";font-size:17px;font-weight:690;color:#162639;letter-spacing:-.04em;margin-left:8px}
+ #mobileMenu{margin-right:auto}#mobileMenu:after{content:"Tracer";font-size:17px;font-weight:690;color:#162639;letter-spacing:-.04em;margin-left:8px}
  #mobileMenu{width:auto;padding:0 4px}
  .barEnd [data-do=alerts]{display:inline-flex}
  .field{padding:0 9px;gap:7px;height:39px}.field input{font-size:12.5px}

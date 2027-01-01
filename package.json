@@ -1,6 +1,6 @@
 {
-  "name": "tracefold-local",
-  "version": "2.1.0",
+  "name": "tracer-local",
+  "version": "2.1.1",
   "private": true,
   "description": "Local, read-only blockchain wallet intelligence and payment tracing",
   "engines": {
@@ -14,6 +14,6 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Mikivirus0/tracefold.git"
+    "url": "https://github.com/Mikivirus0/tracer.git"
   }
 }

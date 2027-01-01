@@ -24,7 +24,7 @@ test('local-only HTTP API rejects malformed, oversized or cross-origin calls',as
   function read({path='/api/investigate',method='POST',body='{}',headers={}}={}){
     return new Promise((res,rej)=>{
       const req=http.request({host:'127.0.0.1',port:app.address().port,method,path,headers:{
-        'Content-Type':'application/json','X-Tracefold':'1',...headers
+        'Content-Type':'application/json','X-Tracer':'1',...headers
       }},response=>{
         let data='';
         response.on('data',chunk=>data+=chunk);
@@ -40,7 +40,7 @@ test('local-only HTTP API rejects malformed, oversized or cross-origin calls',as
     [400,{body:JSON.stringify({address:eth,cursor:[]})}],
     [400,{body:JSON.stringify({address:eth,cursor:'x'.repeat(4097)})}],
     [413,{body:JSON.stringify({address:' '.repeat(6000)})}],
-    [415,{headers:{'X-Tracefold':'0'}}],
+    [415,{headers:{'X-Tracer':'0'}}],
     [415,{headers:{'Content-Type':'text/plain'}}],
     [403,{headers:{Origin:'https://example.org'}}],
     [403,{headers:{Host:'example.org'}}],

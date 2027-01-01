@@ -28,10 +28,15 @@ const emptyWallet=()=>({sources:[],networks:[],tokens:[],address:null});
 let D=emptyWallet(),page='explore',tab='overview',period='all',net='auto',txKind='all',txFilter='all',query='',pageNo=0,config={},controller=null,selectedCase=null,shownRows=[],graphZoom=false,sortNewest=true;
 const defaultState={deep:true,checkpoints:true,agency:[],watches:[],history:[],cases:[],alerts:[],monitor:false,remember:true,sweep:true};
 let saved;
-try{saved={...defaultState,...JSON.parse(localStorage.getItem('tracefold.v1'))}}catch{saved=defaultState}
+// Keep existing data in its original browser storage without making an extra copy.
+let settingsKey='tracer.v1';
+try{
+ if(localStorage.getItem(settingsKey)===null&&localStorage.getItem('tracefold.v1')!==null)settingsKey='tracefold.v1';
+ saved={...defaultState,...JSON.parse(localStorage.getItem(settingsKey))};
+}catch{saved={...defaultState}}
 if(!Array.isArray(saved.agency))saved.agency=[];
 for(const name of ['cases','alerts','history','watches'])saved[name]=saved[name].filter(d=>!d.demo&&NETWORKS[d.chain]);
-function persist(){try{localStorage.setItem('tracefold.v1',JSON.stringify(saved));return true}catch{toast('Storage unavailable. Changes will last only for this session.');return false}}
+function persist(){try{localStorage.setItem(settingsKey,JSON.stringify(saved));return true}catch{toast('Storage unavailable. Changes will last only for this session.');return false}}
 const key=d=>d.chain+':'+d.address;
 const record=d=>({address:d.address,chain:d.chain,checkedAt:d.checkedAt});
 const statusText={ok:'Checked',error:'Unavailable',partial:'Partial',unconfigured:'Key needed'};
@@ -253,7 +258,7 @@ function checkAsset(){
   e.preventDefault();const form=e.target,status=$('#tokenStatus'),subject=D,btn=form.querySelector('button');btn.disabled=true;
   status.textContent='Checking contract…';
   try{
-   const res=await fetch('/api/asset',{method:'POST',headers:{'content-type':'application/json','x-tracefold':'1'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),address:D.address,chain:D.chain})});
+   const res=await fetch('/api/asset',{method:'POST',headers:{'content-type':'application/json','x-tracer':'1'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),address:D.address,chain:D.chain})});
    const result=await res.json();if(!res.ok)throw Error(result.message);
    if(subject!==D)return;
    D.tokens=distinct([...D.tokens,result],tokenId);
@@ -277,7 +282,7 @@ function directoryView(){
 
 function sidebar(){
  const item=(id,name,icon,count=0)=>`<button data-do="nav" data-val="${id}" class="navItem ${page===id?'active':''}" title="${name}">${I(icon,19)}<span>${name}</span>${count?'<em>'+count+'</em>':''}</button>`;
- $('#sidebar').innerHTML=`<button class="brand" data-do="nav" data-val="explore"><img src="mark.svg" alt="">Tracefold</button>
+ $('#sidebar').innerHTML=`<button class="brand" data-do="nav" data-val="explore"><img src="mark.svg" alt="">Tracer</button>
  <nav><small>Workspace</small>
  ${item('explore','Wallet explorer','scan-search')}
  ${item('archives','Investigations','archive')}
@@ -461,7 +466,7 @@ function sourcesView(){
  ${D.received!=null?`<p>Confirmed BTC funding total ${num(D.received,8)} · Spent ${num(D.spent,8)} · Unspent outputs ${num(D.utxoCount,0)} · Pending transactions ${num(D.pendingTotal,0)}</p>`:''}
  ${D.priceTime?'<p>Kraken rate retrieved '+stamp(D.priceTime)+'.</p>':''}
  ${D.delegation?'<p>Delegated code address · '+esc(D.delegation)+'</p>':''}
- ${'<p>For a separate manual check, see '+external('https://www.chainabuse.com/','Chainabuse community reports ↗')+'. Tracefold does not send your address to this site.</p>'}
+ ${'<p>For a separate manual check, see '+external('https://www.chainabuse.com/','Chainabuse community reports ↗')+'. Tracer does not send your address to this site.</p>'}
  </section>`;
 }
 function detail(title,rows,actions=''){
@@ -553,7 +558,7 @@ function settings(){
  <label class="check"><input type="checkbox" id="deep" ${saved.deep?'checked':''}> Retrieve all available history after each search</label><p>Follows provider pages while this tab stays open. Busy wallets can take hours and consume substantial bandwidth, browser memory and provider quota. Pause any time. Watch checks use the newest page only.</p><label class="check"><input type="checkbox" id="checkpoints" ${saved.checkpoints?'checked':''}> Save investigation checkpoints locally</label><p>Normalized results, including counterparties, are retained in this browser without encryption. Disable before a sensitive search. Manage saved results in Investigations.</p><label class="check"><input type="checkbox" id="sweep" ${saved.sweep?'checked':''}> Scan all ${evmIds.length} EVM networks for a 0x address</label><p>When enabled, manual EVM searches send the address to the listed RPC providers and LI.FI. When disabled, only selected-chain requests run. Watches always use their selected network.</p><label class="check"><input type="checkbox" id="remember" ${saved.remember?'checked':''}> Save search history on this device</label>
  <div class="row"><button class="btn" data-do="clearHistory">Clear history</button><button class="btn danger" data-do="erase">Erase local workspace</button></div></section>
  <section class="card prose"><h2>Free service configuration</h2>
- <p>Optional keys stay in the local server. Set environment variables or copy settings.example to .env, then restart Tracefold. Never store wallet keys here.</p>
+ <p>Optional keys stay in the local server. Set environment variables or copy settings.example to .env, then restart Tracer. Never store wallet keys here.</p>
  <div class="detail">${[['ANKR_API_KEY',config.ankr?'Configured':'Optional · indexed history on 13 additional EVM networks'],['TRONGRID_API_KEY',config.tron?'Configured':'Optional · free account for a separate rate allowance'],['BTC_ESPLORA_URL',config.privateBtc?'Custom endpoint':'Public explorers'],['SOLANA_RPC_URL',config.privateSol?'Custom endpoint':'Public Solana RPC'],['ROUTESCAN_ENABLED',config.routescan?'Enabled on 10 EVM networks':'Disabled'],['LIFI_ENABLED',config.lifi?'Portfolio and token directory enabled':'Disabled'],['CRYPTOLABEL_ENABLED',config.cryptolabel?'Enabled on supported networks':'Disabled'],['GOPLUS_ENABLED',config.goplus?'Enabled on supported networks':'Disabled']].map(([k,v])=>`<div><code>${k}</code><div>${v}</div></div>`).join('')}</div>
  <div class="row"><button class="btn" data-do="nav" data-val="library">Source directory</button></div></section>`;
 }
@@ -596,13 +601,13 @@ function render(){
    D.sources.some(s=>s.id==='routescan')&&external('https://routescan.io','Powered by Routescan.io APIs'),
    D.sources.some(s=>s.id==='goplus')&&external('https://gopluslabs.io/','Powered by GoPlus Security')
  ].filter(Boolean).join(' · ');
- $('#main').innerHTML=body+`<footer><div>${page==='explore'?credits:''}</div><span>Tracefold · Local workspace</span></footer>`;
+ $('#main').innerHTML=body+`<footer><div>${page==='explore'?credits:''}</div><span>Tracer · Local workspace</span></footer>`;
 }
 
 
 async function fetchWallet(address,chain,cursor,signal,update,endpoint='/api/investigate'){
- if(location.protocol==='file:')throw Error('Start Tracefold with Start Tracefold.cmd and open the local dashboard for live searches.');
- const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','X-Tracefold':'1'},body:JSON.stringify({address,chain,cursor}),signal});
+ if(location.protocol==='file:')throw Error('Start Tracer with Start Tracer.cmd and open the local dashboard for live searches.');
+ const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','X-Tracer':'1'},body:JSON.stringify({address,chain,cursor}),signal});
  if(!res.ok){const error=await res.json();throw Object.assign(Error(error.message||'Unable to connect to the local service.'),{choices:error.choices})}
  const stream=res.body.pipeThrough(new TextDecoderStream()).getReader();
  let buffer='';
@@ -640,7 +645,7 @@ async function search(address,chain='auto'){
   await opened(data);
  }catch(e){
   if(e.choices){picker(false,e.choices,address,e.message);return}
-  if(e.name!=='AbortError')modal('Search unavailable',`<p class="message">${esc(e.message==='Failed to fetch'?'The local server is unavailable. Restart Tracefold and try again.':e.message)}</p><div class="dialogActions"><button class="btn primary" data-do="focus">Return to search</button></div>`);
+  if(e.name!=='AbortError')modal('Search unavailable',`<p class="message">${esc(e.message==='Failed to fetch'?'The local server is unavailable. Restart Tracer and try again.':e.message)}</p><div class="dialogActions"><button class="btn primary" data-do="focus">Return to search</button></div>`);
  }finally{if(controller===local)controller=null}
 }
 function snapshot(d){
@@ -678,7 +683,7 @@ async function poll(){
 setInterval(()=>{if(saved.monitor)poll()},15*60*1000);
 function download(content,name,type='application/json'){
  const url=URL.createObjectURL(new Blob([content],{type}));
- const a=document.createElement('a');a.href=url;a.download='Tracefold-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ const a=document.createElement('a');a.href=url;a.download='Tracer-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 async function exportData(type){
  const name=D.chain+'-'+D.address.slice(0,10)+'-'+D.checkedAt.slice(0,10);
@@ -699,7 +704,7 @@ async function exportData(type){
   const hex=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
   download(content,name+'.json');
   modal('Investigation exported','<p class="message">Record this SHA-256 digest separately to check the exported JSON for later changes. It verifies the file bytes only.</p><div class="fingerprint">'+hex+'</div><div class="dialogActions">'+iconBtn('copy','copy','Copy digest','data-val="'+hex+'"')+'<button class="btn" id="saveDigest">Save checksum</button></div>');
-  $('#saveDigest').onclick=()=>download(hex+'  Tracefold-'+name+'.json\n',name+'.sha256','text/plain');
+  $('#saveDigest').onclick=()=>download(hex+'  Tracer-'+name+'.json\n',name+'.sha256','text/plain');
  }else if(type==='csv'||type==='filtered'){
   const fields=['network','subject','scope','scan_utc','hash','time','status','method','direction','peer','from','to','source_tag','destination_tag','transaction_index','validated','engine_result','partial_payment_enabled','amount','asset','fee_native','block_or_slot','contract','currency_code','log_index','operation_id','source','source_url','attribution'];
   const cell=value=>{let s=String(value??'');if(/^[\s\u0000-\u001f]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
@@ -707,7 +712,7 @@ async function exportData(type){
   download('\uFEFF'+[fields,...rows].map(row=>row.map(cell).join(',')).join('\r\n'),name+'.csv','text/csv;charset=utf-8');
  }else{
   const report=document.createElement('article');report.id='printReport';
-  report.innerHTML=`<h1>Tracefold · Wallet investigation</h1><p>${esc(D.address)}<br>${chainNames[D.chain]} · ${stamp(D.checkedAt)} · ${assessment()[0]}</p>
+  report.innerHTML=`<h1>Tracer · Wallet investigation</h1><p>${esc(D.address)}<br>${chainNames[D.chain]} · ${stamp(D.checkedAt)} · ${assessment()[0]}</p>
  <p>${esc(disclaimer)}</p><h2>Ledger snapshot</h2><p>Native balance ${esc(D.balance??'unavailable')} ${D.symbol} · ${D.transactions.length} native records and ${D.tokenTransfers.length} token events loaded. ${D.nextCursor?'Additional pages available.':''}</p>
  <h2>History coverage</h2><p>${esc(scopeStatus(D))} · ${D.run.pages} pages · ${day(D.run.first)} – ${day(D.run.last)} UTC. ${esc(D.historyGaps.join(' '))}</p>
  <h2>Asset flows</h2>${analyzed(D).assets.map(a=>'<p>'+esc(a.symbol)+' '+esc(a.contract)+' · Received '+esc(a.received)+' · Sent '+esc(a.sent)+' · Net '+esc(a.net)+'</p>').join('')}

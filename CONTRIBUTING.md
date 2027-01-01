@@ -1,4 +1,4 @@
-# Working on Tracefold
+# Working on Tracer
 
 Use Node.js 22.14 or later. Run `node server.cjs` from the repository root, then open the loopback URL shown in the terminal. The project uses Node's built-in test runner.
 
