@@ -1,0 +1,19 @@
+{
+  "name": "tracefold-local",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Local, read-only blockchain wallet intelligence and payment tracing",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "benchmark": "node scripts/benchmark.cjs"
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mikivirus0/tracefold.git"
+  }
+}

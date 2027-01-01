@@ -1,0 +1,11 @@
+# Optional settings for this computer only. Copy this file to .env before editing.
+# Never include private keys, seed phrases, or billing credentials.
+# ANKR_API_KEY=
+# TRONGRID_API_KEY=
+# ROUTESCAN_ENABLED=true
+# LIFI_ENABLED=true
+# CRYPTOLABEL_ENABLED=true
+# GOPLUS_ENABLED=true
+# BTC_ESPLORA_URL=
+# SOLANA_RPC_URL=
+# TRACEFOLD_PORT=4587
